@@ -1,0 +1,41 @@
+/* Supplemental styles for panels. Only variables + low-specificity selectors so Obsidian themes can override. */
+.pane-empty { color: var(--text-faint); padding: var(--size-4-3, 12px) var(--size-4-4, 16px); font-size: var(--font-ui-small); }
+.search-view, .backlink-pane, .outgoing-link-pane, .outline, .tag-container, .bookmarks-pane, .metadata-container { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+.backlink-pane-content, .outgoing-link-pane-content, .outline-content, .tag-container-content, .bookmarks-content, .search-result-container { flex: 1 1 auto; overflow-y: auto; min-height: 0; }
+.search-view > .search-row { padding: 0 var(--size-4-3, 12px) var(--size-4-2, 8px); position: relative; }
+.search-view .search-input-container { position: relative; }
+.search-view .search-input-container input { width: 100%; padding-right: 76px; }
+.input-right-decorator { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); display: flex; gap: 0; }
+.input-right-decorator .clickable-icon { padding: 2px; }
+.input-right-decorator .clickable-icon.is-active { color: var(--text-accent); background: var(--background-modifier-hover); }
+.search-results-info { padding: 0 var(--size-4-4, 16px) var(--size-4-1, 4px); color: var(--text-muted); font-size: var(--font-ui-smaller); min-height: 1em; }
+.backlink-pane > .search-input-container, .outline > .search-input-container, .outgoing-link-pane > .search-input-container { margin: 0 var(--size-4-3, 12px) var(--size-4-2, 8px); }
+.search-result-file-match { position: relative; cursor: pointer; padding: var(--size-4-1, 4px) var(--size-4-2, 8px); white-space: normal; overflow-wrap: anywhere; }
+.search-result-file-match-context { color: var(--text-faint); }
+.search-result-file-matched-text { background-color: var(--text-highlight-bg, rgba(255, 208, 0, .4)); color: inherit; border-radius: 2px; }
+.search-result-hover-button { position: absolute; top: 2px; right: 2px; opacity: 0; }
+.search-result-file-match:hover .search-result-hover-button, .search-result-file-match:focus-within .search-result-hover-button, body.is-mobile .search-result-hover-button { opacity: 1; }
+.search-result-file-matches { padding-left: var(--size-4-4, 16px); }
+.search-history .suggestion-item { cursor: pointer; }
+.tree-item-inner-subtext { color: var(--text-faint); font-size: var(--font-ui-smaller); }
+.outgoing-link-item.is-unresolved .tree-item-inner { color: var(--text-faint); }
+.tag-pane-tag-icon { opacity: .6; margin-right: 1px; }
+.bookmark-more { opacity: 0; } .bookmark:hover .bookmark-more, body.is-mobile .bookmark-more { opacity: 1; }
+
+/* properties */
+.metadata-container { padding: 0 var(--size-4-3, 12px); height: auto; }
+.metadata-properties-title { font-weight: var(--font-semibold, 600); padding: var(--size-4-2, 8px) 0; }
+.metadata-property { display: flex; align-items: center; gap: var(--size-4-2, 8px); min-height: 30px; position: relative; }
+.metadata-property-key { display: flex; align-items: center; flex: 0 0 38%; min-width: 0; gap: 4px; color: var(--text-muted); }
+.metadata-property-key-input { background: transparent; border: 0; box-shadow: none; color: inherit; width: 100%; min-width: 0; padding: 2px 4px; }
+.metadata-property-value { flex: 1 1 auto; min-width: 0; }
+.metadata-input-text { width: 100%; background: transparent; border: 1px solid transparent; box-shadow: none; padding: 2px 4px; }
+.metadata-input-text:hover, .metadata-input-text:focus { border-color: var(--background-modifier-border); background: var(--background-primary); }
+.metadata-property-remove { opacity: 0; } .metadata-property:hover .metadata-property-remove, body.is-mobile .metadata-property-remove { opacity: 1; }
+.multi-select-container { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; padding: 2px; border-radius: var(--radius-s); cursor: text; }
+.multi-select-pill { display: inline-flex; align-items: center; gap: 2px; background: var(--background-modifier-hover); border-radius: var(--radius-l, 12px); padding: 0 6px 0 8px; font-size: var(--font-ui-small); }
+.multi-select-pill-remove-button { display: flex; cursor: pointer; color: var(--text-faint); } .multi-select-pill-remove-button:hover { color: var(--text-normal); }
+.multi-select-input { flex: 1 1 60px; min-width: 60px; background: transparent; border: 0; box-shadow: none; padding: 2px; }
+.metadata-add-button { display: inline-flex; align-items: center; gap: 4px; color: var(--text-muted); cursor: pointer; padding: var(--size-4-1, 4px) 0; }
+.metadata-add-button:hover { color: var(--text-normal); }
+.metadata-add-input { width: 100%; }

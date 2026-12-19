@@ -1,0 +1,15 @@
+<resources>
+    <style name="Theme.Keesidian" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/keesidian_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
+        <item name="colorPrimary">@color/keesidian_accent</item>
+        <item name="colorAccent">@color/keesidian_accent</item>
+    </style>
+    <style name="Theme.Keesidian.Splash" parent="Theme.Keesidian">
+        <item name="android:windowBackground">@drawable/splash</item>
+    </style>
+</resources>

@@ -1,0 +1,32 @@
+/* Graph view — Obsidian class names; colors come from --graph-* variables (read at runtime by the canvas renderer). */
+.graph-view-container { position: relative; width: 100%; height: 100%; min-height: 120px; overflow: hidden; background-color: var(--background-primary); }
+.graph-view-canvas { display: block; width: 100%; height: 100%; touch-action: none; outline: none; cursor: grab; -webkit-user-select: none; user-select: none; }
+.graph-view-canvas:active { cursor: grabbing; }
+.graph-view-empty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+
+.graph-controls-wrapper { position: absolute; top: var(--size-4-2, 8px); right: var(--size-4-2, 8px); max-height: calc(100% - 16px); display: flex; flex-direction: column; align-items: flex-end; z-index: 3; }
+.graph-controls-wrapper > .graph-controls-button { background: var(--background-secondary); border: 1px solid var(--background-modifier-border); box-shadow: var(--shadow-s, none); }
+.graph-controls {
+  width: 280px; max-width: calc(100vw - 24px); max-height: 100%; overflow-y: auto; box-sizing: border-box;
+  background-color: var(--background-secondary); border: 1px solid var(--background-modifier-border); border-radius: var(--radius-m, 6px);
+  padding: var(--size-4-2, 8px); box-shadow: var(--shadow-l, none);
+}
+.graph-controls-header { display: flex; align-items: center; justify-content: flex-end; gap: 2px; padding-bottom: var(--size-4-1, 4px); }
+.graph-controls-header .mod-close { margin-right: auto; }
+.graph-controls-button.is-active { background: var(--background-modifier-hover); color: var(--text-accent); }
+.graph-control-section { border-top: 1px solid var(--background-modifier-border); padding: var(--size-4-1, 4px) 0; }
+.graph-control-section:first-of-type { border-top: 0; }
+.graph-control-section-header { font-weight: var(--font-semibold, 600); font-size: var(--font-ui-small); }
+.graph-controls .tree-item-children { padding: var(--size-4-1, 4px) var(--size-2-2, 4px) var(--size-4-2, 8px); }
+.graph-controls .setting-item { padding: var(--size-4-1, 4px) 0; border: 0; align-items: center; }
+.graph-controls .setting-item-name { font-size: var(--font-ui-small); }
+.graph-controls .setting-item.mod-slider { display: block; }
+.graph-controls .setting-item.mod-slider .setting-item-control { margin-top: 2px; }
+.graph-controls input.slider { width: 100%; }
+.graph-controls .search-input-container { margin-bottom: var(--size-4-1, 4px); }
+.graph-color-group { display: flex; align-items: center; gap: var(--size-4-1, 4px); margin-bottom: var(--size-4-1, 4px); }
+.graph-color-group .search-input-container { flex: 1; margin: 0; }
+.graph-color-input { width: 28px; height: 28px; padding: 0; border: 1px solid var(--background-modifier-border); background: none; border-radius: var(--radius-s); cursor: pointer; flex: 0 0 auto; }
+.graph-new-group { display: inline-flex; align-items: center; gap: 4px; }
+body.is-mobile .graph-controls { width: min(320px, calc(100vw - 24px)); }
+body.is-mobile .graph-controls-wrapper > .graph-controls-button { width: 40px; height: 40px; }

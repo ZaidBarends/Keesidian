@@ -1,0 +1,22 @@
+# For Coolify: Traefik terminates HTTPS, so no published ports.
+# In Coolify set the domain on the "web" service (container port 80).
+services:
+  server:
+    build:
+      context: .
+      dockerfile: deploy/server.Dockerfile
+    restart: unless-stopped
+    volumes:
+      - keesidian-vault:/data/vault
+      - keesidian-state:/data/state
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    restart: unless-stopped
+    depends_on: [server]
+    expose:
+      - "80"
+volumes:
+  keesidian-vault:
+  keesidian-state:

@@ -1,0 +1,73 @@
+/* Keesidian-specific supplements (k- prefixed classes + mobile). All colors come from Obsidian variables. */
+
+/* splash & connect screen */
+.k-splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--size-4-4); padding: var(--size-4-8); background-color: var(--background-primary); color: var(--text-normal); text-align: center; z-index: var(--layer-modal); }
+.k-splash-title { font-size: var(--h1-size); font-weight: var(--font-bold); letter-spacing: 0.01em; }
+.k-splash-sub { color: var(--text-muted); max-width: 420px; }
+.k-splash-sub.k-error { color: var(--text-error); }
+.k-logo { filter: drop-shadow(0 6px 18px hsla(var(--interactive-accent-hsl), 0.35)); }
+.k-connect-form { display: flex; flex-direction: column; gap: var(--size-4-3); width: min(420px, 100%); text-align: left; }
+.k-connect-form label { font-size: var(--font-ui-small); color: var(--text-muted); }
+.k-connect-form input { height: 44px; font-size: var(--font-ui-medium); }
+.k-connect-buttons { display: flex; gap: var(--size-4-2); justify-content: flex-end; }
+.k-connect-buttons button { height: 40px; padding: 0 var(--size-4-4); }
+.k-link-button { background: transparent; box-shadow: none; color: var(--text-accent); align-self: center; }
+.k-link-button:hover { background: transparent; text-decoration: underline; }
+
+.k-view-error button { margin-top: var(--size-4-2); }
+.view-header-left-toggle, .view-header-right-toggle { display: none; }
+
+/* ------------------------------ mobile ------------------------------ */
+body.is-mobile .app-container { height: var(--k-viewport-h, 100%); padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); background-color: var(--background-primary); }
+body.is-mobile .status-bar, body.is-mobile .workspace-ribbon { display: none; }
+body.is-mobile .workspace-tab-header-container { display: none; }
+body.is-mobile .workspace-drawer .workspace-tab-header-container { display: flex; }
+body.is-mobile .view-header-left-toggle, body.is-mobile .view-header-right-toggle { display: flex; }
+body.is-mobile .view-header { padding: 0 var(--size-4-1); }
+body.is-mobile .view-header .clickable-icon { min-width: 40px; min-height: 40px; }
+body.is-mobile .view-header-nav-buttons { display: none; }
+body.is-phone .view-header-title-container { justify-content: flex-start; }
+body.is-mobile .tree-item-self { min-height: 40px; font-size: var(--font-ui-medium); }
+body.is-mobile .nav-action-button { min-width: 40px; min-height: 40px; }
+body.is-mobile .setting-item { flex-wrap: wrap; }
+body.is-mobile .setting-item-control { max-width: 100%; }
+body.is-mobile .modal { width: 100vw; max-width: 100vw; height: auto; max-height: 100%; border-radius: var(--radius-l) var(--radius-l) 0 0; align-self: flex-end; padding-bottom: calc(var(--size-4-6) + env(safe-area-inset-bottom)); }
+body.is-mobile .modal-container { align-items: flex-end; }
+body.is-mobile .modal.mod-settings, body.is-mobile .modal.mod-community-theme { width: 100vw; height: 100%; max-height: 100%; border-radius: 0; align-self: stretch; padding-top: env(safe-area-inset-top); padding-bottom: 0; }
+body.is-mobile .modal-close-button { top: calc(var(--size-4-3) + env(safe-area-inset-top)); }
+body.is-mobile .modal.mod-prompt-text, body.is-mobile .modal.mod-confirmation { align-self: center; border-radius: var(--radius-l); width: calc(100vw - 24px); }
+body.is-mobile .modal-container:has(.mod-prompt-text) { align-items: center; }
+
+.workspace-drawer { display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; width: min(88vw, 380px); z-index: calc(var(--layer-modal) - 2); background-color: var(--background-secondary); box-shadow: var(--shadow-l); padding-top: env(safe-area-inset-top); transition: transform var(--anim-duration-moderate) var(--anim-motion-smooth); visibility: hidden; }
+.workspace-drawer.mod-left { left: 0; transform: translateX(-102%); border-right: 1px solid var(--divider-color); }
+.workspace-drawer.mod-right { right: 0; transform: translateX(102%); border-left: 1px solid var(--divider-color); }
+.workspace-drawer.is-active { transform: none; visibility: visible; }
+body.is-mobile .workspace-drawer-backdrop { display: block; position: fixed; inset: 0; z-index: calc(var(--layer-modal) - 3); background-color: var(--background-modifier-cover); opacity: 0; pointer-events: none; transition: opacity var(--anim-duration-moderate); }
+body.is-mobile .workspace-drawer-backdrop.is-active { opacity: 1; pointer-events: auto; }
+.workspace-drawer-inner { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.workspace-drawer-header { display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; padding: var(--size-4-2) var(--size-4-3); }
+.workspace-drawer-header-name { font-size: var(--font-ui-large); font-weight: var(--font-semibold); }
+.workspace-drawer-header-icon-container { display: flex; gap: var(--size-2-2); }
+.workspace-drawer-active-tab-container { flex: 1 1 0; min-height: 0; display: flex; }
+.workspace-drawer .workspace-split { flex: 1 1 auto; width: 100%; border: 0; }
+.workspace-drawer .workspace-tab-header-container { background: transparent; border-bottom: 1px solid var(--divider-color); }
+.workspace-drawer .workspace-tab-header { height: 38px; }
+.workspace-drawer .nav-files-container { padding-bottom: calc(var(--size-4-8) + env(safe-area-inset-bottom)); }
+
+.mobile-navbar { display: flex; flex: 0 0 auto; padding-bottom: env(safe-area-inset-bottom); background-color: var(--background-secondary); border-top: 1px solid var(--divider-color); z-index: var(--layer-sidedock); }
+.mobile-navbar-actions { display: flex; align-items: center; justify-content: space-around; width: 100%; height: 50px; }
+.mobile-navbar-action { min-width: 48px; min-height: 44px; }
+.mobile-navbar-action.mod-tabs .k-tab-count { display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 4px; font-size: var(--font-ui-smaller); font-weight: var(--font-semibold); border: 2px solid currentColor; border-radius: 6px; }
+body.is-keyboard-open .mobile-navbar { display: none; }
+.mobile-toolbar { flex: 0 0 auto; background-color: var(--background-secondary); border-top: 1px solid var(--divider-color); padding-bottom: env(safe-area-inset-bottom); z-index: var(--layer-sidedock); }
+.mobile-toolbar-options-container { display: flex; align-items: center; gap: var(--size-2-2); padding: var(--size-2-2) var(--size-4-2); overflow-x: auto; scrollbar-width: none; }
+.mobile-toolbar-options-container::-webkit-scrollbar { display: none; }
+.mobile-toolbar-option { flex: 0 0 auto; min-width: 44px; min-height: 44px; }
+
+/* CodeMirror's base theme forces monospace with higher specificity; restore Obsidian text font */
+.markdown-source-view.mod-cm6 .cm-editor .cm-scroller,
+.markdown-source-view.mod-cm6 .cm-editor .cm-content { font-family: var(--font-text); }
+.markdown-source-view:not(.is-live-preview) .cm-editor .cm-scroller,
+.markdown-source-view.mod-cm6.is-source .cm-editor .cm-scroller { font-family: var(--font-text); }
+.markdown-source-view.mod-cm6 .cm-editor .HyperMD-codeblock,
+.markdown-source-view.mod-cm6 .cm-editor .cm-inline-code { font-family: var(--font-monospace); }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- table (top facet) -->
+    <path android:fillColor="#B79CFF" android:pathData="M38,34 L70,34 L78,46 L30,46 Z" />
+    <!-- left crown -->
+    <path android:fillColor="#9B6DFF" android:pathData="M38,34 L30,46 L40,46 L46,34 Z" />
+    <!-- right crown -->
+    <path android:fillColor="#7A4BE0" android:pathData="M70,34 L78,46 L68,46 L62,34 Z" />
+    <!-- pavilion left -->
+    <path android:fillColor="#8A5CF5" android:pathData="M30,46 L40,46 L54,78 Z" />
+    <!-- pavilion center-left -->
+    <path android:fillColor="#6D3FD6" android:pathData="M40,46 L54,46 L54,78 Z" />
+    <!-- pavilion center-right -->
+    <path android:fillColor="#7C50EA" android:pathData="M54,46 L68,46 L54,78 Z" />
+    <!-- pavilion right -->
+    <path android:fillColor="#5B30B8" android:pathData="M68,46 L78,46 L54,78 Z" />
+</vector>

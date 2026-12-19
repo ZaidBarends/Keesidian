@@ -1,0 +1,22 @@
+name: keesidian
+services:
+  server:
+    build:
+      context: .
+      dockerfile: deploy/server.Dockerfile
+    restart: unless-stopped
+    environment:
+      WATCH_POLLING: "1"      # reliable file watching on Windows/Mac bind mounts
+    volumes:
+      - ./vault:/data/vault      # your notes: plain Markdown files, Obsidian-compatible
+      - keesidian-state:/data/state
+  web:
+    build:
+      context: .
+      dockerfile: deploy/web.Dockerfile
+    restart: unless-stopped
+    depends_on: [server]
+    ports:
+      - "8080:80"                # open http://localhost:8080
+volumes:
+  keesidian-state:
