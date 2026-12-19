@@ -17,6 +17,7 @@ import { VersionStore, merge3 } from './merge.js';
 import { rewriteLinks } from './links.js';
 import { searchDocs, type SearchDoc } from './search.js';
 import { ThemeStore } from './themes.js';
+import { DEMO_NOTE, SAMPLE_PDF_B64, SAMPLE_PNG_B64 } from './demo-assets.js';
 import { DEFAULT_APP_JSON, KANBAN_MD, LOGO_SVG, MINDMAP_CANVAS, WELCOME_MD } from './welcome.js';
 
 export const MAX_TEXT_BYTES = 20 * 1024 * 1024;
@@ -71,6 +72,7 @@ export class Core extends EventEmitter {
     await this.indexAll(scanned);
     await this.reconcileSnapshot();
     if (!scanned.some((e) => !e.path.startsWith('.'))) await this.seedWelcome();
+    await this.seedDemo().catch((e) => console.warn('demo seeding failed', e));
     if (opts.watch !== false) this.startWatcher();
     this.scheduleTreeSave();
   }
@@ -146,6 +148,21 @@ export class Core extends EventEmitter {
 
   private createdChange(e: Entry): Omit<Change, 'rev'> {
     return e.type === 'folder' ? { op: 'mkdir', path: e.path } : { op: 'create', path: e.path, mtime: e.mtime };
+  }
+
+  /** Adds the PDF/image demo to every vault once (a marker in DATA_DIR keeps deleted demo files deleted). */
+  private async seedDemo() {
+    const marker = path.join(this.cfg.dataDir, 'demo-seeded-v1');
+    if (await fsp.stat(marker).then(() => true, () => false)) return;
+    const bins: [string, string][] = [['Keesidian Sample.pdf', SAMPLE_PDF_B64], ['Keesidian Sample.png', SAMPLE_PNG_B64]];
+    for (const [name, b64] of bins) {
+      if (await this.vault.stat('attachments/' + name)) continue;
+      const tmp = path.join(this.cfg.dataDir, 'tmp', 'seed-' + name);
+      await writeFileAtomic(tmp, Buffer.from(b64, 'base64'));
+      await this.saveUpload(tmp, name, 'attachments', name, 'server');
+    }
+    if (!(await this.vault.stat('PDF and image demo.md'))) await this.putFile('PDF and image demo.md', DEMO_NOTE, undefined, 'server');
+    await writeFileAtomic(marker, new Date().toISOString());
   }
 
   private async seedWelcome() {

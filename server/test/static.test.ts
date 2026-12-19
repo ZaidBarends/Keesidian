@@ -48,7 +48,7 @@ test('10k-note vault indexes quickly and serves search', async () => {
     const s = await t.api('/search?q=needle&limit=5000');
     assert.equal(s.data.results.length, Math.ceil(10000 / 7));
     const idx = await t.api('/index');
-    assert.equal(Object.keys(idx.data.notes).length, 10000);
+    assert.equal(Object.keys(idx.data.notes).length, 10001);
     assert.ok(Date.now() - t0 < 5000, `took ${Date.now() - t0}ms`);
     assert.equal(idx.data.notes['bulk/f5/Note 5.md'].links[0].resolved, 'bulk/f6/Note 6.md');
   } finally { await t.cleanup(); }

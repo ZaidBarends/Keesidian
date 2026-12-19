@@ -65,6 +65,8 @@ Embed just a few pages of a PDF in a scrollable window inside the note:
 ![[document.pdf#page=5-7&height=480]]
 \`\`\`
 
+See [[PDF and image demo]] for a working example.
+
 Use the command **Insert PDF preview...** to pick a PDF (or upload one) and choose the page range.
 
 ## Themes
