@@ -1,6 +1,7 @@
 // Floating formatting toolbar shown above (or, on touch, below) a non-empty selection.
 import { EditorView, ViewPlugin, type ViewUpdate } from '@codemirror/view';
 import { HIGHLIGHT_COLORS, highlight, insertLink, toggleWrap, type HighlightColor } from './commands';
+import { isPointerDown, pointerChanged } from './pointer';
 
 interface Btn { label: string; aria: string; cls?: string; run(view: EditorView): void; }
 
@@ -56,7 +57,7 @@ class SelectionToolbar {
   }
 
   update(u: ViewUpdate) {
-    if (u.selectionSet || u.docChanged || u.focusChanged || u.geometryChanged || u.viewportChanged) this.schedule();
+    if (u.selectionSet || u.docChanged || u.focusChanged || u.geometryChanged || u.viewportChanged || u.transactions.some(pointerChanged)) this.schedule();
   }
 
   schedule() {
@@ -64,6 +65,8 @@ class SelectionToolbar {
       key: this.measure,
       read: view => {
         const sel = view.state.selection.main;
+        // while dragging, the toolbar would float over the text being selected (and under the pointer)
+        if (isPointerDown(view)) return null;
         if (sel.empty || (!view.hasFocus && !this.dom.matches(':hover') && !this.visible)) return null;
         if (!view.hasFocus && !this.dom.matches(':hover')) return null;
         if (sel.to - sel.from > 20000) return null;

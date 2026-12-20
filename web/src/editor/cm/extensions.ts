@@ -18,6 +18,7 @@ import { wikiAutocomplete } from './autocomplete';
 import { openFind, searchExtension } from './searchPanel';
 import { selectionToolbar } from './toolbar';
 import { highlight, insertLink, shiftTab, tabIndent, toggleTaskDone, toggleWrap } from './commands';
+import { pointerGate } from './pointer';
 
 export const modeCompartment = new Compartment();
 export const configCompartment = new Compartment();
@@ -73,6 +74,7 @@ export function buildExtensions(o: ExtensionOptions): Extension[] {
     editorCtx.of({ path: o.path }),
     fmSourceField,
     commentField,
+    pointerGate,
     history(),
     drawSelection(),
     dropCursor(),

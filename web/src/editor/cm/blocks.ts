@@ -2,13 +2,14 @@
 // math blocks, mermaid diagrams and whole-line embeds (PDF / notes / audio / video).
 import { createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { EditorState, StateField, type Range, type Text } from '@codemirror/state';
+import { EditorSelection, EditorState, StateField, type Range, type Text } from '@codemirror/state';
 import { Decoration, EditorView, WidgetType, type DecorationSet } from '@codemirror/view';
 import { ensureSyntaxTree, syntaxTree } from '@codemirror/language';
 import { vault } from '../../store/vault';
 import { HeaderHost } from './HeaderHost';
 import { MathWidget, MermaidWidget, EmbedWidget, RenderedBlockWidget, embedKindOf } from './widgets';
-import { editorCtx, findFm, fmSourceField, touches, toggleFmSource } from './state';
+import { editorCtx, findFm, fmSourceField, toggleFmSource } from './state';
+import { pointerDownField } from './pointer';
 
 class HeaderWidget extends WidgetType {
   private root: Root | null = null;
@@ -107,9 +108,10 @@ function analyze(state: EditorState): Item[] {
   return items;
 }
 
-interface BlockState { items: Item[]; deco: DecorationSet; }
+/** `sel` is the selection used for reveal decisions; frozen while the pointer is down (see pointer.ts) */
+interface BlockState { items: Item[]; deco: DecorationSet; sel: EditorSelection; }
 
-function buildDeco(state: EditorState, items: Item[], live: boolean): DecorationSet {
+function buildDeco(state: EditorState, items: Item[], live: boolean, sel: EditorSelection): DecorationSet {
   const path = state.facet(editorCtx).path;
   const doc: Text = state.doc;
   const out: Range<Decoration>[] = [];
@@ -122,7 +124,7 @@ function buildDeco(state: EditorState, items: Item[], live: boolean): Decoration
   else out.push(Decoration.widget({ widget: new HeaderWidget(path, showProps, false), block: true, side: -1 }).range(0));
   if (live) {
     for (const it of items) {
-      if (touches(state, it.from, it.to)) continue;
+      if (sel.ranges.some(r => r.from <= it.to && r.to >= it.from)) continue;
       let w: WidgetType;
       switch (it.kind) {
         case 'callout': w = new RenderedBlockWidget(it.text, path, 'callout'); break;
@@ -140,14 +142,17 @@ function buildDeco(state: EditorState, items: Item[], live: boolean): Decoration
 /** `live` = Live Preview (all widgets); false = source mode (only the inline title header). */
 export function blockWidgets(live: boolean) {
   const field = StateField.define<BlockState>({
-    create(state) { const items = live ? analyze(state) : []; return { items, deco: buildDeco(state, items, live) }; },
+    create(state) { const items = live ? analyze(state) : []; return { items, sel: state.selection, deco: buildDeco(state, items, live, state.selection) }; },
     update(v, tr) {
       const treeChanged = syntaxTree(tr.startState) !== syntaxTree(tr.state);
       let items = v.items;
       if (live && (tr.docChanged || treeChanged)) items = analyze(tr.state);
       const fmToggled = tr.effects.some(e => e.is(toggleFmSource));
-      if (items === v.items && !tr.docChanged && !tr.selection && !fmToggled && !treeChanged) return v;
-      return { items, deco: buildDeco(tr.state, items, live) };
+      let sel = v.sel;
+      if (!tr.state.field(pointerDownField, false)) sel = tr.state.selection;
+      else if (tr.docChanged) sel = sel.map(tr.changes);
+      if (items === v.items && !tr.docChanged && sel === v.sel && !fmToggled && !treeChanged) return v;
+      return { items, sel, deco: buildDeco(tr.state, items, live, sel) };
     },
     provide: f => [
       EditorView.decorations.from(f, v => v.deco),

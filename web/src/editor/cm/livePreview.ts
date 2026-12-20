@@ -1,12 +1,13 @@
 // Live Preview: decoration-based hiding of markdown markup (off the active element) + Obsidian class names.
-import { EditorState, type Range } from '@codemirror/state';
+import { EditorSelection, EditorState, type Range } from '@codemirror/state';
 import { Decoration, EditorView, ViewPlugin, type DecorationSet, type ViewUpdate } from '@codemirror/view';
 import { syntaxTree } from '@codemirror/language';
 import { resolveTarget } from '../lib/vaultUtil';
 import { isExternalUrl, parseLinkText, safeDecode } from '../lib/util';
 import { parseEmbedSource } from '../render/embedAttrs';
 import { BulletWidget, CheckboxWidget, EmbedWidget, FlairWidget, HrWidget, MathWidget, embedKindOf } from './widgets';
-import { commentField, editorCtx, findFm, touches } from './state';
+import { commentField, editorCtx, findFm } from './state';
+import { pointerChanged, pointerDownField } from './pointer';
 
 const hide = Decoration.replace({});
 const mk = (cls: string, attrs?: Record<string, string>) => Decoration.mark({ class: cls, attributes: attrs });
@@ -41,16 +42,27 @@ class LivePreview {
   decorations: DecorationSet = Decoration.none;
   atomic: DecorationSet = Decoration.none;
   /** source mode: nothing is hidden or replaced, only syntax classes are applied */
-  constructor(view: EditorView, readonly source: boolean) { this.build(view); }
+  /** selection used for reveal decisions; frozen while the pointer is down so text doesn't reflow mid-click/drag */
+  sel: EditorSelection;
+  constructor(view: EditorView, readonly source: boolean) { this.sel = view.state.selection; this.build(view); }
   update(u: ViewUpdate) {
-    if (u.docChanged || u.viewportChanged || u.selectionSet || u.focusChanged || syntaxTree(u.startState) !== syntaxTree(u.state) || u.state.field(commentField) !== u.startState.field(commentField)) this.build(u.view);
+    const frozen = u.state.field(pointerDownField, false) ?? false;
+    const prev = this.sel;
+    if (!frozen) this.sel = u.state.selection;
+    else if (u.docChanged) this.sel = this.sel.map(u.changes);
+    if (u.docChanged || u.viewportChanged || this.sel !== prev || u.focusChanged || u.transactions.some(pointerChanged) || syntaxTree(u.startState) !== syntaxTree(u.state) || u.state.field(commentField) !== u.startState.field(commentField)) this.build(u.view);
+  }
+  /** does the (possibly frozen) selection touch [from, to]? */
+  touchesSel(from: number, to: number): boolean {
+    for (const r of this.sel.ranges) if (r.from <= to && r.to >= from) return true;
+    return false;
   }
 
   build(view: EditorView) {
     const state = view.state;
     const doc = state.doc;
     const tree = syntaxTree(state);
-    const T = (f: number, t: number) => this.source || touches(state, f, t);
+    const T = (f: number, t: number) => this.source || this.touchesSel(f, t);
     const path = state.facet(editorCtx).path;
     const tab = state.tabSize;
     const out: Range<Decoration>[] = [];
@@ -281,7 +293,7 @@ class LivePreview {
       hideRange(f: number, t: number): void; replaceWith(f: number, t: number, w: import('@codemirror/view').WidgetType): void; markRange(f: number, t: number, c: string, at?: Record<string, string>): void;
     },
   ) {
-    const T = (f: number, t: number) => this.source || touches(state, f, t);
+    const T = (f: number, t: number) => this.source || this.touchesSel(f, t);
     const reveal = T(a, b);
     const whole = line.text.trim() === m[0];
     if (m[2] !== undefined) {
